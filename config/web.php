@@ -4,7 +4,10 @@ $params = require __DIR__ . '/params.php';
 $db = require __DIR__ . '/db.php';
 
 $config = [
-    'id' => 'basic',
+    'id' => 'auto-blog',
+    'name' => 'AutoBlog',
+    'language' => 'uk-UA',
+    'timeZone' => 'Europe/Kyiv',
     'basePath' => dirname(__DIR__),
     'bootstrap' => ['log'],
     'container' => [
@@ -47,14 +50,14 @@ $config = [
             ],
         ],
         'db' => $db,
-        /*
         'urlManager' => [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
+                '' => 'site/index',
+                '<action:(about|contact|login|logout|signup|comment)>' => 'site/<action>',
             ],
         ],
-        */
     ],
     'params' => $params,
 ];
