@@ -34,3 +34,9 @@ tests/_support/_generated
 
 #vagrant folder
 /.vagrant
+
+# Завантажені зображення (саму папку залишаємо через .gitkeep)
+/web/uploads/*
+!/web/uploads/.gitkeep
+
+/data/*.sqlite
