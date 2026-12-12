@@ -15,6 +15,7 @@ use yii\mail\MailerInterface;
 use yii\web\Controller;
 use yii\web\ErrorAction;
 use yii\web\Response;
+use app\models\SignupForm;
 
 class SiteController extends Controller
 {
@@ -42,6 +43,11 @@ class SiteController extends Controller
                         'actions' => ['logout'],
                         'allow' => true,
                         'roles' => ['@'],
+                    ],
+                    [
+                        'actions' => ['signup'],
+                        'allow' => true,
+                        'roles' => ['?'],
                     ],
                 ],
             ],
@@ -92,7 +98,7 @@ class SiteController extends Controller
             return $this->goHome();
         }
 
-        $model = new LoginForm($this->security);
+        $model = new LoginForm();
 
         if ($model->load($this->request->post()) && $model->login()) {
             return $this->goBack();
@@ -103,6 +109,22 @@ class SiteController extends Controller
         return $this->render('login', ['model' => $model]);
     }
 
+    public function actionSignup()
+{
+    if (!Yii::$app->user->isGuest) {
+        return $this->goHome();
+    }
+
+    $model = new SignupForm();
+    if ($model->load(Yii::$app->request->post()) && $model->signup()) {
+        Yii::$app->session->setFlash('success', 'Реєстрація успішна! Тепер ви можете увійти, використовуючи свій логін і пароль.');
+        return $this->redirect(['site/login']);
+    }
+
+    return $this->render('signup', [
+        'model' => $model,
+    ]);
+}
     /**
      * Logout action.
      *
