@@ -4,7 +4,8 @@ namespace app\controllers;
 
 use app\models\Category;
 use app\models\Post;
-use app\models\User;
+use RuntimeException;
+use Throwable;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\filters\AccessControl;
@@ -12,6 +13,7 @@ use yii\filters\VerbFilter;
 use yii\helpers\ArrayHelper;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
+use yii\web\UploadedFile;
 
 class AdminPostController extends Controller
 {
@@ -69,11 +71,39 @@ class AdminPostController extends Controller
             $model->author_id = Yii::$app->user->id;
             $model->created_at = date('Y-m-d H:i:s');
             $model->updated_at = date('Y-m-d H:i:s');
+            $model->imageFile = UploadedFile::getInstance($model, 'imageFile');
 
-            if ($model->save()) {
-                $model->saveTags();
-                Yii::$app->session->setFlash('success', 'Публікацію успішно створено.');
-                return $this->redirect(['index']);
+            $transaction = Yii::$app->db->beginTransaction();
+            $uploadedFullPath = null;
+
+            try {
+                if (!$model->validate()) {
+                    $transaction->rollBack();
+                } else {
+                    if ($model->imageFile !== null) {
+                        $uploadedFullPath = $model->uploadImage();
+                    }
+
+                    if (!$model->save(false)) {
+                        throw new RuntimeException('Не вдалося зберегти публікацію у базі даних.');
+                    }
+
+                    $model->saveTags();
+                    $transaction->commit();
+
+                    Yii::$app->session->setFlash('success', 'Публікацію успішно створено.');
+                    return $this->redirect(['index']);
+                }
+            } catch (Throwable $e) {
+                $transaction->rollBack();
+
+                if ($uploadedFullPath !== null && is_file($uploadedFullPath)) {
+                    @unlink($uploadedFullPath);
+                }
+                $model->image = null;
+
+                Yii::error($e->getMessage(), __METHOD__);
+                Yii::$app->session->setFlash('error', 'Сталася помилка під час збереження публікації. Операцію скасовано.');
             }
         }
 
@@ -87,14 +117,48 @@ class AdminPostController extends Controller
     {
         $model = $this->findModel($id);
         $model->loadTagNames();
+        $oldImage = $model->image;
 
         if ($model->load(Yii::$app->request->post())) {
             $model->updated_at = date('Y-m-d H:i:s');
+            $model->imageFile = UploadedFile::getInstance($model, 'imageFile');
 
-            if ($model->save()) {
-                $model->saveTags();
-                Yii::$app->session->setFlash('success', 'Публікацію успішно оновлено.');
-                return $this->redirect(['view', 'id' => $model->id]);
+            $transaction = Yii::$app->db->beginTransaction();
+            $uploadedFullPath = null;
+
+            try {
+                if (!$model->validate()) {
+                    $transaction->rollBack();
+                } else {
+                    if ($model->imageFile !== null) {
+                        $uploadedFullPath = $model->uploadImage();
+                    }
+
+                    if (!$model->save(false)) {
+                        throw new RuntimeException('Не вдалося оновити публікацію у базі даних.');
+                    }
+
+                    $model->saveTags();
+                    $transaction->commit();
+
+                    // Якщо завантажено нове фото — прибираємо старе з диска
+                    if ($uploadedFullPath !== null && $oldImage && $oldImage !== $model->image) {
+                        Post::deleteImageFile($oldImage);
+                    }
+
+                    Yii::$app->session->setFlash('success', 'Публікацію успішно оновлено.');
+                    return $this->redirect(['view', 'id' => $model->id]);
+                }
+            } catch (Throwable $e) {
+                $transaction->rollBack();
+
+                if ($uploadedFullPath !== null && is_file($uploadedFullPath)) {
+                    @unlink($uploadedFullPath);
+                }
+                $model->image = $oldImage;
+
+                Yii::error($e->getMessage(), __METHOD__);
+                Yii::$app->session->setFlash('error', 'Сталася помилка під час оновлення публікації. Операцію скасовано.');
             }
         }
 
@@ -107,9 +171,21 @@ class AdminPostController extends Controller
     public function actionDelete(int $id)
     {
         $model = $this->findModel($id);
-        $model->delete();
+        $imageToDelete = $model->image;
 
-        Yii::$app->session->setFlash('success', 'Публікацію видалено.');
+        $transaction = Yii::$app->db->beginTransaction();
+        try {
+            $model->delete();
+            $transaction->commit();
+            Post::deleteImageFile($imageToDelete);
+
+            Yii::$app->session->setFlash('success', 'Публікацію видалено.');
+        } catch (Throwable $e) {
+            $transaction->rollBack();
+            Yii::error($e->getMessage(), __METHOD__);
+            Yii::$app->session->setFlash('error', 'Не вдалося видалити публікацію.');
+        }
+
         return $this->redirect(['index']);
     }
 

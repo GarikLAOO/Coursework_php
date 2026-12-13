@@ -12,6 +12,7 @@ use yii\widgets\ActiveForm;
     <?php $form = ActiveForm::begin([
         'id' => 'admin-post-form',
         'enableClientValidation' => false,
+        'options' => ['enctype' => 'multipart/form-data'],
         'fieldConfig' => [
             'errorOptions' => ['class' => 'text-danger small mt-1'],
         ],
@@ -43,6 +44,24 @@ use yii\widgets\ActiveForm;
             'class' => 'form-control',
             'placeholder' => 'BMW, тест-драйв, дизель',
         ]) ?>
+    </div>
+
+    <div class="mb-3">
+        <?= $form->field($model, 'imageFile')->fileInput([
+            'class' => 'form-control',
+            'accept' => '.jpg,.jpeg,.png,.webp',
+        ]) ?>
+
+        <?php if (!empty($model->image)): ?>
+            <div class="mt-2">
+                <p class="small text-muted mb-1">Поточне зображення:</p>
+                <?= Html::img('@web/' . $model->image, [
+                    'alt' => $model->title,
+                    'class' => 'img-thumbnail',
+                    'style' => 'max-height: 180px;',
+                ]) ?>
+            </div>
+        <?php endif; ?>
     </div>
 
     <div class="mb-3">

@@ -28,6 +28,7 @@ $posts = $dataProvider->getModels();
                 <thead class="table-dark">
                     <tr>
                         <th>ID</th>
+                        <th>Фото</th>
                         <th>Заголовок</th>
                         <th>Категорія</th>
                         <th>Дата</th>
@@ -39,6 +40,17 @@ $posts = $dataProvider->getModels();
                     <?php foreach ($posts as $post): ?>
                         <tr>
                             <td><?= $post->id ?></td>
+                            <td style="width: 90px;">
+                                <?php if (!empty($post->image)): ?>
+                                    <?= Html::img('@web/' . $post->image, [
+                                        'alt' => $post->title,
+                                        'class' => 'rounded',
+                                        'style' => 'width: 72px; height: 48px; object-fit: cover;',
+                                    ]) ?>
+                                <?php else: ?>
+                                    <span class="text-muted small">Немає</span>
+                                <?php endif; ?>
+                            </td>
                             <td><?= Html::encode($post->title) ?></td>
                             <td><?= Html::encode($post->category->name ?? '—') ?></td>
                             <td><?= Html::encode($post->date) ?></td>

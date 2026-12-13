@@ -41,6 +41,16 @@ $this->params['breadcrumbs'][] = $this->title;
         </p>
     <?php endif; ?>
 
+    <?php if (!empty($model->image)): ?>
+        <div class="mb-3">
+            <?= Html::img('@web/' . $model->image, [
+                'alt' => $model->title,
+                'class' => 'img-fluid rounded shadow-sm',
+                'style' => 'max-height: 420px; object-fit: cover;',
+            ]) ?>
+        </div>
+    <?php endif; ?>
+    
     <div class="card">
         <div class="card-body">
             <?= nl2br(HtmlPurifier::process($model->content)) ?>
