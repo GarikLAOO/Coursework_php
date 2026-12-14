@@ -1,326 +1,218 @@
+:root {
+    --ab-dark: #111827;
+    --ab-asphalt: #1f2937;
+    --ab-accent: #dc2626;
+    --ab-accent-hover: #b91c1c;
+    --ab-bg: #f3f4f6;
+    --ab-card-bg: #ffffff;
+    --ab-text: #1f2937;
+    --ab-muted: #6b7280;
+    --ab-border: #e5e7eb;
+}
+
+body {
+    background-color: var(--ab-bg);
+    color: var(--ab-text);
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
 main > .container {
-    padding: 70px 15px 20px;
+    padding: 86px 15px 40px;
+}
+
+/* Навігація */
+.ab-navbar {
+    background: linear-gradient(90deg, #0b1120 0%, #1f2937 100%) !important;
+    border-bottom: 3px solid var(--ab-accent);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.ab-navbar .navbar-brand {
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    font-size: 1.35rem;
+    color: #ffffff !important;
+}
+
+.ab-navbar .navbar-brand span {
+    color: var(--ab-accent);
+}
+
+.ab-navbar .nav-link {
+    color: #d1d5db !important;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.ab-navbar .nav-link:hover,
+.ab-navbar .nav-link.active {
+    color: #ffffff !important;
+}
+
+/* Hero-секція на головній */
+.ab-hero {
+    background: linear-gradient(135deg, #111827 0%, #1f2937 60%, #7f1d1d 100%);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 2.75rem 2.25rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 25px rgba(17, 24, 39, 0.2);
+}
+
+.ab-hero h1 {
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.ab-hero p {
+    color: #d1d5db;
+    max-width: 680px;
+}
+
+/* Кнопки з фірмовим акцентом */
+.btn-ab-accent {
+    background-color: var(--ab-accent);
+    border-color: var(--ab-accent);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.btn-ab-accent:hover {
+    background-color: var(--ab-accent-hover);
+    border-color: var(--ab-accent-hover);
+    color: #ffffff;
+}
+
+/* Картки публікацій */
+.ab-post-card {
+    background-color: var(--ab-card-bg);
+    border: 1px solid var(--ab-border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+    height: 100%;
     display: flex;
     flex-direction: column;
-    min-height: 100%;
 }
 
-.not-set {
-    color: var(--bs-danger);
-    font-style: italic;
+.ab-post-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(17, 24, 39, 0.12);
 }
 
-/* add sorting icons to gridview sort links */
-a.asc:after, a.desc:after {
-    content: '';
-    left: 3px;
-    display: inline-block;
-    width: 0;
-    height: 0;
-    border: solid 5px transparent;
-    margin: 4px 4px 2px 4px;
-    background: transparent;
-}
-
-a.asc:after {
-    border-bottom: solid 7px var(--bs-body-color);
-    border-top-width: 0;
-}
-
-a.desc:after {
-    border-top: solid 7px var(--bs-body-color);
-    border-bottom-width: 0;
-}
-
-.grid-view th {
-    white-space: nowrap;
-}
-
-.hint-block {
+.ab-post-thumb {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
     display: block;
-    margin-top: 5px;
-    color: var(--bs-secondary-color);
 }
 
-.error-summary {
-    color: var(--bs-danger-text-emphasis);
-    background: var(--bs-danger-bg-subtle);
-    border-left: 3px solid var(--bs-danger-border-subtle);
-    padding: 10px 20px;
-    margin: 0 0 15px 0;
-}
-
-/* align navbar brand baseline with nav links */
-.navbar > .container,
-.navbar > .container-fluid {
-    align-items: baseline;
-}
-
-/* align the logout "link" (button in form) of the navbar */
-.nav li > form > button.logout {
-    color: var(--bs-navbar-color);
-}
-
-@media (max-width: 767.98px) {
-    .navbar-nav .nav-link.logout {
-        display: block;
-        text-align: left;
-        width: 100%;
-        padding: 10px 0;
-    }
-}
-
-.navbar-nav .nav-link.logout:focus,
-.navbar-nav .nav-link.logout:hover {
-    color: var(--bs-navbar-hover-color);
-}
-
-/* footer logo: light logo by default (light bg-body-tertiary), dark logo for dark theme */
-.footer-logo-dark { display: none; }
-
-[data-bs-theme="dark"] .footer-logo-light { display: none; }
-[data-bs-theme="dark"] .footer-logo-dark  { display: inline-block; }
-
-/* login inputs: seamless icon inside input (Volt style) */
-.login-split-card .input-group {
-    border: var(--bs-border-width) solid var(--bs-border-color);
-    border-radius: var(--bs-border-radius);
-    overflow: hidden;
-    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
-}
-
-.login-split-card .input-group .input-group-text {
-    background: transparent;
-    border: 0;
-    padding-left: 1rem;
-    padding-right: .75rem;
+.ab-post-placeholder {
+    height: 210px;
+    background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+    color: #9ca3af;
     display: flex;
     align-items: center;
     justify-content: center;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
 }
 
-.login-split-card .input-group .form-control {
-    border: 0;
-    background: transparent;
-}
-
-.login-split-card .input-group .form-control:focus {
-    box-shadow: none;
-}
-
-.login-split-card .input-group:focus-within {
-    border-color: var(--bs-primary);
-    box-shadow: 0 0 0 .25rem rgba(var(--bs-primary-rgb), .25);
-}
-
-/* validation styles for login split card (browsers with :has()) */
-@supports selector(.input-group:has(.is-invalid)) {
-    .login-split-card .input-group:has(.is-invalid) ~ .invalid-feedback {
-        display: block;
-        margin-top: .35rem;
-        margin-bottom: .5rem;
-    }
-
-    .login-split-card .input-group:has(.is-invalid) {
-        border-color: var(--bs-danger);
-    }
-
-    .login-split-card .input-group:has(.is-invalid):focus-within {
-        box-shadow: 0 0 0 .25rem rgba(var(--bs-danger-rgb), .25);
-    }
-}
-
-/* fallback validation styles for login split card (browsers without :has()) */
-@supports not selector(.input-group:has(.is-invalid)) {
-    .login-split-card .invalid-feedback:not(:empty) {
-        display: block;
-        margin-top: .35rem;
-        margin-bottom: .5rem;
-    }
-
-    .login-split-card .input-group .form-control.is-invalid {
-        border: var(--bs-border-width) solid var(--bs-danger);
-    }
-
-    .login-split-card .input-group .form-control.is-invalid:focus {
-        box-shadow: 0 0 0 .25rem rgba(var(--bs-danger-rgb), .25);
-    }
-}
-
-/* login split card */
-.login-split-card {
-    border-radius: 1rem;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, .10);
-    background-color: var(--bs-gray-100);
-    width: 100%;
-    max-width: 900px;
-}
-
-.login-split-card-wide {
-    max-width: 960px;
-}
-
-.login-brand-title {
-    font-size: 1.75rem;
-    line-height: 1.3;
-}
-
-.login-brand-text {
-    font-size: .9rem;
-}
-
-.login-brand-panel {
-    background: linear-gradient(135deg, #40B3D8 0%, #3a9cbd 40%, #83C933 100%);
-    position: relative;
-    min-height: 480px;
-}
-
-.login-brand-panel::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-        radial-gradient(circle at 20% 80%, rgba(241, 138, 42, .25) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, rgba(131, 201, 51, .2) 0%, transparent 40%);
-    pointer-events: none;
-}
-
-.login-btn {
-    background: linear-gradient(135deg, #40B3D8, #3a9cbd);
-    border: none;
+.ab-category-badge {
+    background-color: var(--ab-accent);
+    color: #ffffff;
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: .02em;
-    transition: opacity .2s, transform .1s;
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    text-decoration: none;
+    display: inline-block;
 }
 
-.login-btn:hover {
-    opacity: .9;
-    transform: translateY(-1px);
+.ab-category-badge:hover {
+    background-color: var(--ab-accent-hover);
+    color: #ffffff;
 }
 
-.login-btn:active {
-    transform: translateY(0);
+.ab-tag-pill {
+    display: inline-block;
+    background-color: #f3f4f6;
+    color: #374151;
+    border: 1px solid #d1d5db;
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.8rem;
+    text-decoration: none;
+    margin: 0 0.25rem 0.35rem 0;
+    transition: all 0.18s ease;
 }
 
-/* dark mode login card */
-[data-bs-theme="dark"] .login-split-card {
-    background-color: var(--bs-body-bg);
-    box-shadow: 0 0 0 1px var(--bs-border-color), 0 4px 24px rgba(0, 0, 0, .4);
+.ab-tag-pill:hover {
+    background-color: var(--ab-dark);
+    border-color: var(--ab-dark);
+    color: #ffffff;
 }
 
-[data-bs-theme="dark"] .login-mobile-logo {
-    filter: invert(1);
+/* Бічна панель */
+.ab-sidebar-card {
+    background-color: var(--ab-card-bg);
+    border: 1px solid var(--ab-border);
+    border-radius: 14px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
-/* contact form textarea height */
-.site-contact textarea.form-control {
-    height: 140px;
+.ab-sidebar-title {
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-left: 4px solid var(--ab-accent);
+    padding-left: 0.65rem;
+    margin-bottom: 1rem;
 }
 
-/* captcha: blend with card background */
-.site-contact img[src*="captcha"] {
-    border-radius: var(--bs-border-radius);
-    mix-blend-mode: multiply;
+/* Повна стаття */
+.ab-article-box {
+    background-color: var(--ab-card-bg);
+    border: 1px solid var(--ab-border);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
 }
 
-/* dark mode: invert captcha for visibility on dark background */
-[data-bs-theme="dark"] .site-contact img[src*="captcha"] {
-    mix-blend-mode: screen;
-    filter: invert(1) hue-rotate(180deg);
-}
-
-/* centered page layout */
-.site-login,
-.site-contact,
-.site-index,
-.site-error,
-.site-about,
-.site-contact-success {
-    flex: 1;
-}
-
-.site-error .site-error-content,
-.site-about .site-about-content,
-.site-contact-success .site-contact-success-content {
+.ab-article-cover {
     width: 100%;
-    max-width: 90%;
+    max-height: 460px;
+    object-fit: cover;
+    border-radius: 12px;
 }
 
-@media (min-width: 576px) {
-    .site-error .site-error-content,
-    .site-about .site-about-content,
-    .site-contact-success .site-contact-success-content {
-        max-width: 80%;
-    }
+.ab-article-content {
+    font-size: 1.08rem;
+    line-height: 1.75;
+    color: #1f2937;
 }
 
-@media (min-width: 768px) {
-    .site-error .site-error-content,
-    .site-about .site-about-content,
-    .site-contact-success .site-contact-success-content {
-        max-width: 60%;
-    }
+/* Кнопки поширення у соцмережах */
+.ab-share-box {
+    background-color: #f9fafb;
+    border: 1px solid var(--ab-border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
 }
 
-@media (min-width: 992px) {
-    .site-error .site-error-content,
-    .site-about .site-about-content,
-    .site-contact-success .site-contact-success-content {
-        max-width: 50%;
-    }
+/* Підвал */
+.ab-footer {
+    background-color: var(--ab-dark);
+    color: #9ca3af;
+    border-top: 3px solid var(--ab-accent);
+    font-size: 0.9rem;
 }
 
-/* hero banner */
-.hero-banner {
-    background: linear-gradient(135deg, #83C933 0%, #3a9cbd 40%, #40B3D8 100%);
-    position: relative;
-}
-
-.hero-lead {
-    max-width: 520px;
-}
-
-.hero-logo {
-    height: 120px;
-    opacity: .45;
-    right: 2.5rem;
-    top: 50%;
-    transform: translateY(-50%);
-}
-
-.hero-banner::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background:
-        radial-gradient(circle at 15% 85%, rgba(241, 138, 42, .3) 0%, transparent 45%),
-        radial-gradient(circle at 85% 15%, rgba(131, 201, 51, .25) 0%, transparent 40%),
-        radial-gradient(ellipse at 50% 50%, rgba(64, 179, 216, .15) 0%, transparent 60%);
-    pointer-events: none;
-}
-
-/* extension cards */
-.extension-card {
-    transition: transform .15s ease-in-out, box-shadow .15s ease-in-out;
-}
-
-.extension-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, .12) !important;
-}
-
-.extension-icon {
-    font-size: 1.5rem;
-    line-height: 1;
-}
-
-/* dark mode: extension cards */
-[data-bs-theme="dark"] .extension-card {
-    background-color: var(--bs-body-bg);
-    box-shadow: 0 0 0 1px var(--bs-border-color), 0 2px 8px rgba(0, 0, 0, .3);
-}
-
-[data-bs-theme="dark"] .extension-card:hover {
-    box-shadow: 0 0 0 1px var(--bs-border-color), 0 8px 24px rgba(0, 0, 0, .4) !important;
+.ab-footer strong {
+    color: #ffffff;
 }
