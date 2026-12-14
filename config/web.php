@@ -56,6 +56,22 @@ $config = [
             'rules' => [
                 '' => 'site/index',
                 '<action:(about|contact|login|logout|signup|comment)>' => 'site/<action>',
+
+                // Публічна частина блогу
+                'posts' => 'post/index',
+                'category/<slug:[\w\-]+>' => 'post/index',
+                'tag/<tag:[^/]+>' => 'post/index',
+                'post/<id:\d+>' => 'post/view',
+
+                // Адмінпанель
+                'admin/posts' => 'admin-post/index',
+                'admin/posts/create' => 'admin-post/create',
+                'admin/posts/<id:\d+>' => 'admin-post/view',
+                'admin/posts/<id:\d+>/update' => 'admin-post/update',
+                'admin/posts/<id:\d+>/delete' => 'admin-post/delete',
+                'admin/categories' => 'admin-category/index',
+                'admin/categories/<id:\d+>/update' => 'admin-category/update',
+                'admin/categories/<id:\d+>/delete' => 'admin-category/delete',
             ],
         ],
     ],

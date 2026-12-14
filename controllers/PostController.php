@@ -1,0 +1,80 @@
+<?php
+
+namespace app\controllers;
+
+use app\models\Category;
+use app\models\Post;
+use app\models\Tag;
+use yii\data\ActiveDataProvider;
+use yii\web\Controller;
+use yii\web\NotFoundHttpException;
+
+class PostController extends Controller
+{
+    public function actionIndex(?string $slug = null, ?string $tag = null): string
+    {
+        $query = Post::find()
+            ->with(['category', 'author', 'tags'])
+            ->orderBy(['date' => SORT_DESC, 'id' => SORT_DESC]);
+
+        $currentCategory = null;
+        if ($slug !== null && trim($slug) !== '') {
+            $currentCategory = Category::findOne(['slug' => $slug]);
+            if ($currentCategory === null) {
+                throw new NotFoundHttpException('Категорію не знайдено.');
+            }
+            $query->andWhere(['{{%posts}}.category_id' => $currentCategory->id]);
+        }
+
+        $tagQuery = $tag !== null ? trim($tag) : '';
+        if ($tagQuery !== '') {
+            // Регістронезалежний пошук міток із підтримкою української кирилиці в SQLite
+            $allTags = Tag::find()->all();
+            $matchedTagIds = [];
+            foreach ($allTags as $tagModel) {
+                if (mb_stripos($tagModel->name, $tagQuery, 0, 'UTF-8') !== false) {
+                    $matchedTagIds[] = $tagModel->id;
+                }
+            }
+
+            if (empty($matchedTagIds)) {
+                $query->andWhere('0=1');
+            } else {
+                $query->innerJoin('{{%post_tags}} pt', 'pt.post_id = {{%posts}}.id')
+                    ->andWhere(['pt.tag_id' => $matchedTagIds])
+                    ->distinct();
+            }
+        }
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'pagination' => ['pageSize' => 6],
+        ]);
+
+        return $this->render('index', [
+            'dataProvider' => $dataProvider,
+            'currentCategory' => $currentCategory,
+            'tagQuery' => $tagQuery,
+            'categories' => Category::find()->with('posts')->orderBy(['name' => SORT_ASC])->all(),
+            'tags' => Tag::find()->orderBy(['name' => SORT_ASC])->all(),
+        ]);
+    }
+
+    public function actionView(int $id): string
+    {
+        $post = Post::find()
+            ->with(['category', 'author', 'tags'])
+            ->where(['id' => $id])
+            ->one();
+
+        if ($post === null) {
+            throw new NotFoundHttpException('Публікацію не знайдено.');
+        }
+
+        return $this->render('view', [
+            'post' => $post,
+            'categories' => Category::find()->with('posts')->orderBy(['name' => SORT_ASC])->all(),
+            'tags' => Tag::find()->orderBy(['name' => SORT_ASC])->all(),
+        ]);
+    }
+}
