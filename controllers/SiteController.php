@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace app\controllers;
 
 use Yii;
+use app\models\Category;
+use app\models\Post;
+use app\models\Tag;
 use app\models\ContactForm;
 use app\models\LoginForm;
 use yii\captcha\CaptchaAction;
@@ -84,7 +87,26 @@ class SiteController extends Controller
      */
     public function actionIndex(): string
     {
-        return $this->render('index');
+        $latestPosts = Post::find()
+            ->with(['category', 'author', 'tags'])
+            ->orderBy(['date' => SORT_DESC, 'id' => SORT_DESC])
+            ->limit(6)
+            ->all();
+
+        $categories = Category::find()
+            ->with('posts')
+            ->orderBy(['name' => SORT_ASC])
+            ->all();
+
+        $tags = Tag::find()
+            ->orderBy(['name' => SORT_ASC])
+            ->all();
+
+        return $this->render('index', [
+            'latestPosts' => $latestPosts,
+            'categories' => $categories,
+            'tags' => $tags,
+        ]);
     }
 
     /**
