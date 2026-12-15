@@ -216,3 +216,35 @@ main > .container {
 .ab-footer strong {
     color: #ffffff;
 }
+
+/* Коментарі та відповіді */
+.ab-comment-form-box {
+    background-color: #f9fafb;
+    border: 1px solid var(--ab-border);
+    border-radius: 12px;
+    padding: 1.25rem;
+}
+
+.ab-comment-item {
+    background-color: #ffffff;
+    border: 1px solid var(--ab-border);
+    border-radius: 12px;
+    padding: 1rem 1.15rem;
+}
+
+.ab-comment-reply {
+    background-color: #f9fafb;
+    border-left: 3px solid var(--ab-accent);
+}
+
+.ab-comment-children {
+    margin-left: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.ab-comment-body {
+    line-height: 1.6;
+    word-break: break-word;
+}
