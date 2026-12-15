@@ -4,6 +4,9 @@
 /** @var app\models\Post $post */
 /** @var app\models\Category[] $categories */
 /** @var app\models\Tag[] $tags */
+/** @var app\models\Comment $commentForm */
+/** @var array<int, app\models\Comment[]> $commentsByParent */
+/** @var int $totalComments */
 
 use yii\helpers\Html;
 use yii\helpers\HtmlPurifier;
@@ -90,6 +93,14 @@ $encodedTitle = rawurlencode($post->title);
                 </div>
             </div>
         </article>
+
+        <?= $this->render('_comments', [
+            'post' => $post,
+            'commentForm' => $commentForm,
+            'commentsByParent' => $commentsByParent,
+            'totalComments' => $totalComments,
+        ]) ?>
+        
     </div>
 
     <div class="col-lg-4">

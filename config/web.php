@@ -58,6 +58,7 @@ $config = [
                 '<action:(about|contact|login|logout|signup|comment)>' => 'site/<action>',
 
                 // Публічна частина блогу
+                'post/delete-comment/<id:\d+>' => 'post/delete-comment',
                 'posts' => 'post/index',
                 'category/<slug:[\w\-]+>' => 'post/index',
                 'tag/<tag:[^/]+>' => 'post/index',
