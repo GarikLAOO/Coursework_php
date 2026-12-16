@@ -66,6 +66,15 @@ $encodedTitle = rawurlencode($post->title);
                 </div>
             <?php endif; ?>
 
+            <div class="mb-4 d-flex flex-wrap align-items-center justify-content-between gap-2 p-3 rounded border bg-light">
+                <div>
+                    <strong>Сподобалася стаття?</strong>
+                    <span class="text-muted small d-block">Поставте оцінку від 1 до 5 зірок і залиште розгорнутий відгук.</span>
+                </div>
+                <?= Html::a('★ Оцінити статтю', ['/site/comment', 'post_id' => $post->id], [
+                    'class' => 'btn btn-ab-accent',
+                ]) ?>
+            </div>
             <!-- Блок поширення посилання у соціальних мережах -->
             <div class="ab-share-box">
                 <div class="fw-bold mb-2">Поділитися статтею у соцмережах:</div>

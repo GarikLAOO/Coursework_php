@@ -19,6 +19,8 @@ use yii\web\Controller;
 use yii\web\ErrorAction;
 use yii\web\Response;
 use app\models\SignupForm;
+use app\models\CommentForm;
+use app\models\ReviewJsonStorage;
 
 class SiteController extends Controller
 {
@@ -106,6 +108,59 @@ class SiteController extends Controller
             'latestPosts' => $latestPosts,
             'categories' => $categories,
             'tags' => $tags,
+        ]);
+    }
+
+    public function actionComment(?int $post_id = null): string
+    {
+        $posts = Post::find()->orderBy(['date' => SORT_DESC, 'id' => SORT_DESC])->all();
+
+        $post = null;
+        if ($post_id !== null) {
+            $post = Post::find()->with(['category', 'author', 'tags'])->where(['id' => $post_id])->one();
+        }
+        if ($post === null && !empty($posts)) {
+            $post = Post::find()->with(['category', 'author', 'tags'])->where(['id' => $posts[0]->id])->one();
+        }
+
+        $model = new CommentForm();
+        $model->post_id = $post?->id;
+
+        if (!Yii::$app->user->isGuest && !Yii::$app->request->isPost) {
+            $model->author_name = Yii::$app->user->identity->username;
+        }
+
+        $storage = new ReviewJsonStorage();
+
+        if ($model->load($this->request->post())) {
+            // Якщо користувач обрав іншу статтю у формі — оновлюємо активний $post
+            if (!empty($model->post_id)) {
+                $selectedPost = Post::find()->with(['category', 'author', 'tags'])->where(['id' => (int) $model->post_id])->one();
+                if ($selectedPost !== null) {
+                    $post = $selectedPost;
+                }
+            }
+
+            $result = $model->processAndSave($storage);
+            if ($result !== null) {
+                Yii::$app->session->setFlash('success', 'Ваш відгук успішно збережено!');
+
+                return $this->render('comment-result', [
+                    'post' => $post,
+                    'result' => $result,
+                ]);
+            }
+        }
+
+        $existingReviews = $storage->readByPost($post?->id);
+        $currentAverage = ReviewJsonStorage::calculateAverageRating($existingReviews);
+
+        return $this->render('comment', [
+            'model' => $model,
+            'post' => $post,
+            'posts' => $posts,
+            'existingReviews' => array_reverse($existingReviews),
+            'currentAverage' => $currentAverage,
         ]);
     }
 
