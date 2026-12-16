@@ -248,3 +248,39 @@ main > .container {
     line-height: 1.6;
     word-break: break-word;
 }
+
+/* Інтерактивний рейтинг зірочками */
+.ab-star-rating {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 0.25rem;
+}
+
+.ab-star-rating input[type="radio"] {
+    display: none;
+}
+
+.ab-star-rating label {
+    font-size: 2rem;
+    line-height: 1;
+    color: #d1d5db;
+    cursor: pointer;
+    transition: color 0.15s ease, transform 0.12s ease;
+    user-select: none;
+}
+
+.ab-star-rating label:hover,
+.ab-star-rating label:hover ~ label,
+.ab-star-rating input[type="radio"]:checked ~ label {
+    color: #f59e0b;
+}
+
+.ab-star-rating label:hover {
+    transform: scale(1.1);
+}
+
+.ab-stars-display {
+    color: #f59e0b;
+    letter-spacing: 1px;
+}
