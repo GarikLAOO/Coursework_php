@@ -39,6 +39,8 @@ $this->registerMetaTag(['name' => 'viewport', 'content' => 'width=device-width, 
             ['label' => 'Головна', 'url' => ['/site/index']],
             ['label' => 'Усі статті', 'url' => ['/post/index']],
             ['label' => 'Про блог', 'url' => ['/site/about']],
+            ['label' => 'Статистика', 'url' => ['/statistics/index']],
+
             (!Yii::$app->user->isGuest && Yii::$app->user->identity->isAuthor())
                 ? ['label' => 'Адмінпанель', 'url' => ['/admin-post/index']]
                 : null,

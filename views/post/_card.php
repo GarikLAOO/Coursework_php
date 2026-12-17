@@ -49,6 +49,21 @@ use yii\helpers\StringHelper;
             </div>
         <?php endif; ?>
 
+        <?php
+            $reviewsCount = $post->getReviewsCount();
+            $avgRating = $post->getAverageRating();
+            ?>
+            <div class="small text-muted mb-2 d-flex justify-content-between align-items-center">
+                <span>
+                    <?php if ($reviewsCount > 0): ?>
+                        <span class="text-warning fw-bold">★ <?= number_format($avgRating, 2) ?></span>
+                        <span>(<?= $reviewsCount ?> відг.)</span>
+                    <?php else: ?>
+                        <span>Відгуків ще немає</span>
+                    <?php endif; ?>
+                </span>
+                <?= Html::a('Оцінити', ['/site/comment', 'post_id' => $post->id], ['class' => 'text-danger text-decoration-none']) ?>
+            </div>
         <div class="d-flex justify-content-between align-items-center pt-2 border-top">
             <small class="text-muted">Автор: <?= Html::encode($post->author->username ?? 'Редакція') ?></small>
             <?= Html::a('Читати далі →', ['/post/view', 'id' => $post->id], [
