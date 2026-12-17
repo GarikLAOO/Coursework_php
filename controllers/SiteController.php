@@ -90,7 +90,7 @@ class SiteController extends Controller
     public function actionIndex(): string
     {
         $latestPosts = Post::find()
-            ->with(['category', 'author', 'tags'])
+            ->with(['category', 'author', 'tags', 'reviews'])            
             ->orderBy(['date' => SORT_DESC, 'id' => SORT_DESC])
             ->limit(6)
             ->all();
