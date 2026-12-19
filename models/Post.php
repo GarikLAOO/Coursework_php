@@ -38,9 +38,9 @@ class Post extends ActiveRecord
 
             // 2. Очищення тексту: trim() зі збереженням абзаців + санітизація від XSS
             ['content', 'filter', 'filter' => function ($value) {
-                $normalized = str_replace(["\r\n", "\r"], "\n", (string) $value);
-                $trimmed = trim($normalized);
-                return trim(HtmlPurifier::process($trimmed));
+                $cleaned = HtmlPurifier::process(trim((string) $value));
+                $normalized = str_replace(["\r\n", "\r"], "\n", $cleaned);
+                return trim($normalized);
             }],
 
             // 3. Обов'язкові поля

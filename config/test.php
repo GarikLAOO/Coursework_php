@@ -1,6 +1,7 @@
 <?php
 
 $params = require __DIR__ . '/params.php';
+$params['commentsJsonPath'] = dirname(__DIR__) . '/runtime/test_comments.json';
 $db = require __DIR__ . '/test_db.php';
 
 /**
@@ -8,6 +9,7 @@ $db = require __DIR__ . '/test_db.php';
  */
 return [
     'id' => 'basic-tests',
+    'language' => 'uk-UA',
     'basePath' => dirname(__DIR__),
     'bootstrap' => [
         \app\tests\Support\MailerBootstrap::class,
