@@ -13,7 +13,8 @@ class ReviewJsonStorage
 
     public function __construct(?string $filePath = null)
     {
-        $this->filePath = $filePath ?? Yii::getAlias('@app/data/comments.json');
+        $defaultPath = Yii::$app->params['commentsJsonPath'] ?? Yii::getAlias('@app/data/comments.json');
+        $this->filePath = $filePath ?? $defaultPath;
     }
 
     public function getFilePath(): string
