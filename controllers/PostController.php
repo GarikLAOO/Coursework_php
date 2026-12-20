@@ -45,7 +45,7 @@ class PostController extends Controller
     public function actionIndex(?string $slug = null, ?string $tag = null): string
     {
         $query = Post::find()
-            ->with(['category', 'author', 'tags'])
+            ->with(['category', 'author', 'tags', 'reviews'])            
             ->orderBy(['date' => SORT_DESC, 'id' => SORT_DESC]);
 
         $currentCategory = null;
@@ -93,7 +93,7 @@ class PostController extends Controller
     public function actionView(int $id): Response|string
     {
         $post = Post::find()
-            ->with(['category', 'author', 'tags'])
+            ->with(['category', 'author', 'tags', 'reviews'])
             ->where(['id' => $id])
             ->one();
 

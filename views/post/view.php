@@ -38,6 +38,16 @@ $encodedTitle = rawurlencode($post->title);
                 <?php endif; ?>
                 <span class="text-muted small">Опубліковано: <strong><?= Html::encode($post->date) ?></strong></span>
                 <span class="text-muted small">• Автор: <strong><?= Html::encode($post->author->username ?? 'Редакція') ?></strong></span>
+                <?php
+                    $postReviewsCount = $post->getReviewsCount();
+                    $postAvgRating = $post->getAverageRating();
+                    ?>
+                    <span class="text-muted small">
+                        • Відгуків: <strong><?= $postReviewsCount ?></strong>
+                        <?php if ($postReviewsCount > 0): ?>
+                            (<span class="text-warning fw-bold">★ <?= number_format($postAvgRating, 2) ?></span>)
+                        <?php endif; ?>
+                    </span>
             </div>
 
             <h1 class="fw-bold mb-4"><?= Html::encode($post->title) ?></h1>

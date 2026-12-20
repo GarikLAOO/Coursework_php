@@ -284,3 +284,27 @@ main > .container {
     color: #f59e0b;
     letter-spacing: 1px;
 }
+
+/* Статистика відгуків */
+.ab-stat-kpi {
+    background-color: var(--ab-card-bg);
+    border: 1px solid var(--ab-border);
+    border-left: 4px solid var(--ab-accent);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    height: 100%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.ab-dist-bar {
+    height: 8px;
+    background-color: #e5e7eb;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.ab-dist-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f59e0b 0%, #dc2626 100%);
+    border-radius: 999px;
+}
