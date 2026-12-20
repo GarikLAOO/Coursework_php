@@ -222,4 +222,24 @@ class Post extends ActiveRecord
         return $this->hasMany(Review::class, ['post_id' => 'id'])
             ->orderBy(['created_at' => SORT_DESC]);
     }
+
+    public function getReviewsCount(): int
+    {
+        return count($this->reviews);
+    }
+
+    public function getAverageRating(): ?float
+    {
+        $reviews = $this->reviews;
+        if (empty($reviews)) {
+            return null;
+        }
+
+        $sum = 0;
+        foreach ($reviews as $review) {
+            $sum += (int) $review->rating;
+        }
+
+        return round($sum / count($reviews), 2);
+    }
 }

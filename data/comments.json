@@ -1,1 +1,32 @@
-﻿[]
+[
+    {
+        "id": "rev_6b227d36802401.64985719",
+        "post_id": 1,
+        "author_name": "смчмчсм",
+        "rating": 4,
+        "rating_category": "Висока",
+        "content": "мичмсисмимсимсимси",
+        "moderation_status": "preliminary_check_passed",
+        "created_at": "2026-12-16 13:59:50"
+    },
+    {
+        "id": "rev_6b279f4cb7f0e2.80714169",
+        "post_id": 2,
+        "author_name": "author",
+        "rating": 4,
+        "rating_category": "Висока",
+        "content": "xcvxvxmn,mn,n,n,n nmn,n,mn nmnn,b",
+        "moderation_status": "preliminary_check_passed",
+        "created_at": "2026-12-20 11:26:36"
+    },
+    {
+        "id": "rev_6b27a51077f3e3.35847432",
+        "post_id": 3,
+        "author_name": "author",
+        "rating": 3,
+        "rating_category": "Середня",
+        "content": "сячсячсячсячсячсчясясячсячсячсячсячсячсяч",
+        "moderation_status": "preliminary_check_passed",
+        "created_at": "2026-12-20 11:51:12"
+    }
+]

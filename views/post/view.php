@@ -38,6 +38,18 @@ $encodedTitle = rawurlencode($post->title);
                 <?php endif; ?>
                 <span class="text-muted small">Опубліковано: <strong><?= Html::encode($post->date) ?></strong></span>
                 <span class="text-muted small">• Автор: <strong><?= Html::encode($post->author->username ?? 'Редакція') ?></strong></span>
+                <?php
+                    $postReviewsCount = $post->getReviewsCount();
+                    $postAvgRating = $post->getAverageRating();
+                    ?>
+                    <span class="text-muted small">
+                        • <a href="#reviews-section" class="text-decoration-none text-muted">
+                            Відгуків: <strong><?= $postReviewsCount ?></strong>
+                            <?php if ($postReviewsCount > 0 && $postAvgRating !== null): ?>
+                                (<span class="text-warning fw-bold">★ <?= number_format($postAvgRating, 2) ?></span>)
+                            <?php endif; ?>
+                        </a>
+                    </span>
             </div>
 
             <h1 class="fw-bold mb-4"><?= Html::encode($post->title) ?></h1>
@@ -66,15 +78,6 @@ $encodedTitle = rawurlencode($post->title);
                 </div>
             <?php endif; ?>
 
-            <div class="mb-4 d-flex flex-wrap align-items-center justify-content-between gap-2 p-3 rounded border bg-light">
-                <div>
-                    <strong>Сподобалася стаття?</strong>
-                    <span class="text-muted small d-block">Поставте оцінку від 1 до 5 зірок і залиште розгорнутий відгук.</span>
-                </div>
-                <?= Html::a('★ Оцінити статтю', ['/site/comment', 'post_id' => $post->id], [
-                    'class' => 'btn btn-ab-accent',
-                ]) ?>
-            </div>
             <!-- Блок поширення посилання у соціальних мережах -->
             <div class="ab-share-box">
                 <div class="fw-bold mb-2">Поділитися статтею у соцмережах:</div>
