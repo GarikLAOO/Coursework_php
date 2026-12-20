@@ -105,6 +105,8 @@ $encodedTitle = rawurlencode($post->title);
                 </div>
             </div>
         </article>
+        
+        <?= $this->render('_reviews', ['post' => $post]) ?>
 
         <?= $this->render('_comments', [
             'post' => $post,

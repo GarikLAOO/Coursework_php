@@ -93,7 +93,7 @@ class PostController extends Controller
     public function actionView(int $id): Response|string
     {
         $post = Post::find()
-            ->with(['category', 'author', 'tags'])
+            ->with(['category', 'author', 'tags', 'reviews'])
             ->where(['id' => $id])
             ->one();
 

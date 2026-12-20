@@ -59,6 +59,7 @@ $config = [
 
                 // Публічна частина блогу
                 'post/delete-comment/<id:\d+>' => 'post/delete-comment',
+                'statistics' => 'statistics/index',
                 'post/<post_id:\d+>/review' => 'site/comment',
                 'posts' => 'post/index',
                 'category/<slug:[\w\-]+>' => 'post/index',
