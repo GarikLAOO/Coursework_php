@@ -285,26 +285,719 @@ main > .container {
     letter-spacing: 1px;
 }
 
-/* Статистика відгуків */
-.ab-stat-kpi {
+/* Хлібні крихти та фірмові посилання */
+.breadcrumb {
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+}
+
+.breadcrumb-item a {
+    color: var(--ab-asphalt);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.15s ease;
+}
+
+.breadcrumb-item a:hover {
+    color: var(--ab-accent);
+}
+
+.breadcrumb-item.active {
+    color: var(--ab-muted);
+}
+
+.ab-link-accent {
+    color: var(--ab-accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ab-link-accent:hover {
+    color: var(--ab-accent-hover);
+    text-decoration: underline;
+}
+
+/* Сторінки входу та реєстрації */
+.ab-auth-wrapper {
+    max-width: 920px;
+    margin: 0.75rem auto 2rem;
+}
+
+.ab-auth-card {
     background-color: var(--ab-card-bg);
     border: 1px solid var(--ab-border);
-    border-left: 4px solid var(--ab-accent);
-    border-radius: 12px;
-    padding: 1rem 1.25rem;
-    height: 100%;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-}
-
-.ab-dist-bar {
-    height: 8px;
-    background-color: #e5e7eb;
-    border-radius: 999px;
+    border-radius: 18px;
     overflow: hidden;
+    box-shadow: 0 14px 34px rgba(17, 24, 39, 0.1);
 }
 
-.ab-dist-fill {
+.ab-auth-aside {
+    background: linear-gradient(155deg, #0b1120 0%, #1f2937 58%, #7f1d1d 100%);
+    color: #ffffff;
+    padding: 2.5rem 2rem;
     height: 100%;
-    background: linear-gradient(90deg, #f59e0b 0%, #dc2626 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+}
+
+.ab-auth-aside::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background-color: var(--ab-accent);
+}
+
+.ab-auth-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    color: #ffffff;
+}
+
+.ab-auth-brand span {
+    color: var(--ab-accent);
+}
+
+.ab-auth-badge {
+    display: inline-block;
+    background-color: rgba(220, 38, 38, 0.22);
+    border: 1px solid rgba(220, 38, 38, 0.55);
+    color: #fecaca;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
     border-radius: 999px;
+}
+
+.ab-auth-perks {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.ab-auth-perks li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    color: #e5e7eb;
+    font-size: 0.92rem;
+    line-height: 1.45;
+}
+
+.ab-auth-perks li::before {
+    content: '✓';
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: var(--ab-accent);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    margin-top: 2px;
+}
+
+.ab-auth-aside-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding-top: 1rem;
+    margin-top: 2rem;
+    font-size: 0.82rem;
+    color: #9ca3af;
+}
+
+.ab-auth-body {
+    padding: 2.5rem 2.25rem;
+}
+
+.ab-auth-title {
+    font-weight: 800;
+    font-size: 1.65rem;
+    color: var(--ab-dark);
+    letter-spacing: -0.3px;
+    margin-bottom: 0.35rem;
+}
+
+.ab-auth-subtitle {
+    color: var(--ab-muted);
+    font-size: 0.94rem;
+    margin-bottom: 1.65rem;
+}
+
+/* Поля вводу, фокус і чекбокси всередині форм авторизації */
+.ab-auth-form .form-label {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--ab-asphalt);
+    margin-bottom: 0.4rem;
+}
+
+.ab-auth-form .form-control {
+    background-color: #f9fafb;
+    border: 1.5px solid #d1d5db;
+    border-radius: 10px;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.96rem;
+    color: var(--ab-dark);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.ab-auth-form .form-control:focus {
+    background-color: #ffffff;
+    border-color: var(--ab-accent);
+    box-shadow: 0 0 0 0.2rem rgba(220, 38, 38, 0.15);
+}
+
+.ab-auth-form .form-control.is-invalid {
+    border-color: var(--ab-accent);
+    background-color: #fef2f2;
+}
+
+.ab-auth-form .invalid-feedback:not(:empty) {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--ab-accent);
+    margin-top: 0.35rem;
+}
+
+.ab-auth-form .form-check-input:checked {
+    background-color: var(--ab-accent);
+    border-color: var(--ab-accent);
+}
+
+.ab-auth-form .form-check-input:focus {
+    border-color: var(--ab-accent);
+    box-shadow: 0 0 0 0.2rem rgba(220, 38, 38, 0.18);
+}
+
+.ab-auth-submit {
+    padding: 0.72rem 1.25rem;
+    border-radius: 10px;
+    font-size: 0.98rem;
+    transition: transform 0.15s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ab-auth-submit:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(220, 38, 38, 0.28);
+}
+
+/* Кнопка показу/приховування пароля */
+.ab-password-field {
+    position: relative;
+}
+
+.ab-password-field .form-control {
+    padding-right: 2.75rem;
+    background-image: none !important;
+}
+
+.ab-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 0.55rem;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--ab-muted);
+    padding: 0.25rem 0.4rem;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.ab-password-toggle:hover,
+.ab-password-toggle.is-visible {
+    color: var(--ab-accent);
+    background-color: rgba(220, 38, 38, 0.08);
+}
+
+.ab-auth-divider {
+    border-top: 1px solid var(--ab-border);
+    margin-top: 1.5rem;
+    padding-top: 1.15rem;
+    text-align: center;
+    font-size: 0.92rem;
+    color: var(--ab-muted);
+}
+
+@media (max-width: 767.98px) {
+    .ab-auth-aside,
+    .ab-auth-body {
+        padding: 1.75rem 1.4rem;
+    }
+
+    .ab-auth-aside::after {
+        width: 100%;
+        height: 4px;
+        bottom: auto;
+    }
+}
+
+/* Фірмова пагінація для всього сайту */
+.pagination {
+    gap: 0.35rem;
+    margin-bottom: 0;
+}
+
+.pagination .page-link {
+    color: var(--ab-asphalt);
+    background-color: #ffffff;
+    border: 1px solid var(--ab-border);
+    border-radius: 8px !important;
+    padding: 0.45rem 0.85rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.15s ease;
+}
+
+.pagination .page-link:hover {
+    color: var(--ab-accent);
+    background-color: #fef2f2;
+    border-color: #fecaca;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--ab-accent);
+    border-color: var(--ab-accent);
+    color: #ffffff;
+}
+
+.pagination .page-item.disabled .page-link {
+    color: #9ca3af;
+    background-color: #f9fafb;
+    border-color: var(--ab-border);
+}
+
+/* Адмінпанель автора */
+.ab-admin-header {
+    background: linear-gradient(135deg, #0b1120 0%, #1f2937 65%, #7f1d1d 100%);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 8px 22px rgba(17, 24, 39, 0.14);
+    border-left: 4px solid var(--ab-accent);
+}
+
+.ab-admin-eyebrow {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    color: #fecaca;
+    background-color: rgba(220, 38, 38, 0.24);
+    border: 1px solid rgba(220, 38, 38, 0.5);
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+}
+
+.ab-admin-header h1 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -0.3px;
+}
+
+.ab-admin-meta {
+    color: #d1d5db;
+    font-size: 0.9rem;
+    margin-top: 0.35rem;
+}
+
+.btn-ab-ghost-light {
+    color: #f3f4f6;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 0.5rem 1rem;
+    transition: all 0.15s ease;
+}
+
+.btn-ab-ghost-light:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.ab-admin-card {
+    background-color: var(--ab-card-bg);
+    border: 1px solid var(--ab-border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(17, 24, 39, 0.05);
+}
+
+.ab-admin-table {
+    margin-bottom: 0;
+    border-collapse: collapse;
+}
+
+.ab-admin-table thead th {
+    background-color: #f9fafb;
+    color: var(--ab-muted);
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    border-bottom: 1px solid var(--ab-border);
+    padding: 0.9rem 1rem;
+    white-space: nowrap;
+}
+
+.ab-admin-table tbody td {
+    padding: 0.95rem 1rem;
+    border-bottom: 1px solid #f3f4f6;
+    vertical-align: middle;
+}
+
+.ab-admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.ab-admin-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.ab-admin-table tbody tr:hover {
+    background-color: #fafafa;
+}
+
+.ab-admin-id {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ab-muted);
+    background-color: #f3f4f6;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+}
+
+.ab-admin-thumb {
+    width: 84px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 9px;
+    border: 1px solid var(--ab-border);
+    flex-shrink: 0;
+    display: block;
+}
+
+.ab-admin-thumb-empty {
+    width: 84px;
+    height: 56px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+    border: 1px dashed #cbd5e1;
+    color: #9ca3af;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ab-admin-post-title {
+    color: var(--ab-dark);
+    font-weight: 700;
+    font-size: 0.96rem;
+    line-height: 1.35;
+    text-decoration: none;
+    display: inline-block;
+    transition: color 0.15s ease;
+}
+
+.ab-admin-post-title:hover {
+    color: var(--ab-accent);
+}
+
+.ab-admin-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.4rem;
+}
+
+.ab-admin-tag {
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: #4b5563;
+    background-color: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 999px;
+    padding: 0.1rem 0.55rem;
+}
+
+.ab-admin-cat-badge {
+    display: inline-block;
+    white-space: nowrap;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #991b1b;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+}
+
+.ab-admin-date {
+    white-space: nowrap;
+    font-size: 0.88rem;
+    color: var(--ab-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Кнопки дій у таблиці */
+.ab-admin-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+}
+
+.ab-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.36rem 0.7rem;
+    border-radius: 8px;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+}
+
+.ab-action-view {
+    color: var(--ab-asphalt);
+    background-color: #f3f4f6;
+    border-color: #e5e7eb;
+}
+
+.ab-action-view:hover {
+    color: #ffffff;
+    background-color: var(--ab-dark);
+    border-color: var(--ab-dark);
+}
+
+.ab-action-edit {
+    color: #92400e;
+    background-color: #fffbeb;
+    border-color: #fde68a;
+}
+
+.ab-action-edit:hover {
+    color: #78350f;
+    background-color: #fef3c7;
+    border-color: #f59e0b;
+}
+
+.ab-action-delete {
+    color: var(--ab-accent);
+    background-color: #fef2f2;
+    border-color: #fecaca;
+}
+
+.ab-action-delete:hover {
+    color: #ffffff;
+    background-color: var(--ab-accent);
+    border-color: var(--ab-accent);
+}
+
+.ab-admin-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    background-color: #f9fafb;
+    border-top: 1px solid var(--ab-border);
+}
+
+/* Сторінка перегляду статті в адмінпанелі */
+.btn-ab-danger-ghost {
+    color: #fecaca;
+    background-color: rgba(220, 38, 38, 0.14);
+    border: 1px solid rgba(248, 113, 113, 0.4);
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 0.5rem 1rem;
+    transition: all 0.15s ease;
+}
+
+.btn-ab-danger-ghost:hover {
+    color: #ffffff;
+    background-color: var(--ab-accent);
+    border-color: var(--ab-accent);
+}
+
+.ab-admin-cover-empty {
+    height: 220px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+    border: 1.5px dashed #cbd5e1;
+    color: #6b7280;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+.ab-meta-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.ab-meta-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid #f3f4f6;
+    font-size: 0.9rem;
+}
+
+.ab-meta-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.ab-meta-label {
+    color: var(--ab-muted);
+    font-weight: 500;
+}
+
+.ab-meta-value {
+    color: var(--ab-dark);
+    font-weight: 600;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Форма створення та редагування статті в адмінпанелі */
+.ab-admin-form .form-label,
+.ab-admin-form label.control-label {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--ab-asphalt);
+    margin-bottom: 0.4rem;
+    display: block;
+}
+
+.ab-admin-form .form-control,
+.ab-admin-form .form-select {
+    background-color: #f9fafb;
+    border: 1.5px solid #d1d5db;
+    border-radius: 10px;
+    padding: 0.62rem 0.9rem;
+    font-size: 0.95rem;
+    color: var(--ab-dark);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.ab-admin-form .form-control:focus,
+.ab-admin-form .form-select:focus {
+    background-color: #ffffff;
+    border-color: var(--ab-accent);
+    box-shadow: 0 0 0 0.2rem rgba(220, 38, 38, 0.15);
+}
+
+.ab-admin-form textarea.form-control {
+    line-height: 1.65;
+    min-height: 320px;
+    resize: vertical;
+}
+
+.ab-admin-form .has-error .form-control,
+.ab-admin-form .has-error .form-select {
+    border-color: var(--ab-accent);
+    background-color: #fef2f2;
+}
+
+.ab-field-hint-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.4rem;
+    font-size: 0.8rem;
+    color: var(--ab-muted);
+}
+
+.ab-counter-pill {
+    display: inline-block;
+    padding: 0.12rem 0.55rem;
+    border-radius: 999px;
+    background-color: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--ab-asphalt);
+}
+
+.ab-counter-pill.is-ok {
+    background-color: #ecfdf5;
+    border-color: #a7f3d0;
+    color: #065f46;
+}
+
+.ab-counter-pill.is-warn {
+    background-color: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+}
+
+.ab-upload-preview-box {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--ab-border);
+    background-color: #f9fafb;
+    margin-bottom: 0.85rem;
+}
+
+.ab-upload-preview-img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+}
+
+.ab-upload-preview-empty {
+    height: 165px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+    border: 1.5px dashed #cbd5e1;
+    color: #6b7280;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    margin-bottom: 0.85rem;
 }

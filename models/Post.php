@@ -223,7 +223,6 @@ class Post extends ActiveRecord
             ->orderBy(['created_at' => SORT_DESC]);
     }
 
-
     public function getReviewsCount(): int
     {
         return count($this->reviews);

@@ -45,7 +45,7 @@ class PostController extends Controller
     public function actionIndex(?string $slug = null, ?string $tag = null): string
     {
         $query = Post::find()
-            ->with(['category', 'author', 'tags', 'reviews'])            
+            ->with(['category', 'author', 'tags', 'reviews'])
             ->orderBy(['date' => SORT_DESC, 'id' => SORT_DESC]);
 
         $currentCategory = null;

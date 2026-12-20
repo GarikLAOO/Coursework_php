@@ -7,7 +7,6 @@
 /** @var array<int, array<string, mixed>> $existingReviews */
 /** @var float $currentAverage */
 
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\HtmlPurifier;
 use yii\helpers\StringHelper;
@@ -16,7 +15,6 @@ use yii\widgets\ActiveForm;
 $this->title = $post ? 'Відгук до допису: ' . $post->title : 'Відгук до допису блогу';
 $this->params['breadcrumbs'][] = $this->title;
 
-$postOptions = ArrayHelper::map($posts, 'id', 'title');
 ?>
 
 <div class="row">
@@ -57,7 +55,7 @@ $postOptions = ArrayHelper::map($posts, 'id', 'title');
                 <?php endif; ?>
 
                 <div class="text-muted">
-                    <?= nl2br(Html::encode(StringHelper::truncateWords(strip_tags(HtmlPurifier::process($post->content)), 55, '...'))) ?>
+                    <p class="small mb-1 text-break"><?= nl2br(Html::encode((string) ($rev['content'] ?? ''))) ?></p>
                 </div>
 
                 <div class="mt-3">
@@ -79,13 +77,7 @@ $postOptions = ArrayHelper::map($posts, 'id', 'title');
                 ],
             ]); ?>
 
-            <?php if (!empty($postOptions)): ?>
-                <div class="mb-3">
-                    <?= $form->field($model, 'post_id')->dropDownList($postOptions, [
-                        'class' => 'form-select',
-                    ]) ?>
-                </div>
-            <?php endif; ?>
+            <?= Html::activeHiddenInput($model, 'post_id') ?>
 
             <div class="mb-3">
                 <?= $form->field($model, 'author_name')->textInput([
