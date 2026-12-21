@@ -142,6 +142,8 @@ class PostController extends Controller
             'categories' => $categories,
             'tags' => $tags,
             'activeCategory' => $activeCategory,
+            'popularPosts' => Post::getPopularPosts(3),
+            'recentPosts' => Post::getRecentPosts(3),
             'selectedTags' => $selectedTags,
             'searchQuery' => $searchQuery,
         ]);
@@ -158,6 +160,7 @@ class PostController extends Controller
             throw new NotFoundHttpException('Публікацію не знайдено.');
         }
 
+        $post->incrementViewed();
         $commentForm = new Comment();
         $commentForm->post_id = $post->id;
 
@@ -196,6 +199,8 @@ class PostController extends Controller
             'commentForm' => $commentForm,
             'commentsByParent' => $commentsByParent,
             'totalComments' => $totalComments,
+            'popularPosts' => Post::getPopularPosts(3),
+            'recentPosts' => Post::getRecentPosts(3),
             'categories' => Category::find()->with('posts')->orderBy(['name' => SORT_ASC])->all(),
             'tags' => Tag::find()->orderBy(['name' => SORT_ASC])->all(),
         ]);

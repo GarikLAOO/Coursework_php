@@ -47,6 +47,7 @@ $noImageSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fi
             </div>
         </div>
     </div>
+    <?= $this->render('/admin-post/_tabs') ?>
 
     <?php if (empty($posts)): ?>
         <div class="ab-admin-card p-5 text-center">

@@ -69,6 +69,9 @@ class Post extends ActiveRecord
                 'tooBig' => 'Розмір зображення не повинен перевищувати 5 МБ.',
             ],
 
+            [['viewed'], 'default', 'value' => 0],
+            [['viewed'], 'integer', 'min' => 0],
+
             // 8. Інші поля та перевірка існування категорії/автора
             [['category_id', 'author_id'], 'integer'],
             [['image'], 'string', 'max' => 255],
@@ -241,5 +244,28 @@ class Post extends ActiveRecord
         }
 
         return round($sum / count($reviews), 2);
+    }
+
+    public function incrementViewed(): void
+    {
+        $this->updateCounters(['viewed' => 1]);
+    }
+
+    public static function getPopularPosts(int $limit = 3): array
+    {
+        return static::find()
+            ->with(['category'])
+            ->orderBy(['viewed' => SORT_DESC, 'date' => SORT_DESC, 'id' => SORT_DESC])
+            ->limit($limit)
+            ->all();
+    }
+
+    public static function getRecentPosts(int $limit = 3): array
+    {
+        return static::find()
+            ->with(['category'])
+            ->orderBy(['date' => SORT_DESC, 'id' => SORT_DESC])
+            ->limit($limit)
+            ->all();
     }
 }
