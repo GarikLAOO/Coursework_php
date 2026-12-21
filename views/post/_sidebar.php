@@ -3,61 +3,107 @@
 /** @var yii\web\View $this */
 /** @var app\models\Category[] $categories */
 /** @var app\models\Tag[] $tags */
-/** @var app\models\Category|null $currentCategory */
-/** @var string $tagQuery */
+/** @var app\models\Category|null $activeCategory */
+/** @var string[] $selectedTags */
+/** @var string $searchQuery */
 
 use yii\helpers\Html;
+use yii\helpers\Url;
 
-$currentCategory = $currentCategory ?? null;
-$tagQuery = $tagQuery ?? '';
+$activeCategory = $activeCategory ?? null;
+$selectedTags = $selectedTags ?? [];
+$searchQuery = $searchQuery ?? '';
+$currentSlug = $activeCategory ? $activeCategory->slug : null;
+
+$buildFilterUrl = static function (?string $slug, array $tagsList, string $q): array {
+    $params = ['/post/index'];
+    if ($slug !== null && $slug !== '') {
+        $params['slug'] = $slug;
+    }
+    if (!empty($tagsList)) {
+        $params['tags'] = array_values($tagsList);
+    }
+    if ($q !== '') {
+        $params['q'] = $q;
+    }
+    return $params;
+};
 ?>
 
-<aside>
-    <div class="ab-sidebar-card">
-        <div class="ab-sidebar-title">Пошук за мітками</div>
-        <?= Html::beginForm(['/post/index'], 'get') ?>
-            <div class="input-group">
-                <?= Html::textInput('tag', $tagQuery, [
-                    'class' => 'form-control',
-                    'placeholder' => 'Наприклад: BMW або дизель...',
-                ]) ?>
-                <?= Html::submitButton('Знайти', ['class' => 'btn btn-ab-accent']) ?>
-            </div>
-        <?= Html::endForm() ?>
-    </div>
+<!-- Пошук за назвою, текстом або мітками -->
+<div class="ab-sidebar-card">
+    <div class="ab-sidebar-title">Пошук публікацій</div>
+    <?= Html::beginForm(Url::to(['/post/index']), 'get', ['class' => 'd-flex gap-2']) ?>
+        <?php if ($currentSlug !== null): ?>
+            <?= Html::hiddenInput('slug', $currentSlug) ?>
+        <?php endif; ?>
+        <?php foreach ($selectedTags as $activeTag): ?>
+            <?= Html::hiddenInput('tags[]', $activeTag) ?>
+        <?php endforeach; ?>
 
-    <div class="ab-sidebar-card">
-        <div class="ab-sidebar-title">Категорії</div>
-        <div class="list-group list-group-flush">
+        <?= Html::textInput('q', $searchQuery, [
+            'class' => 'form-control',
+            'placeholder' => 'Назва, текст або мітка...',
+            'aria-label' => 'Пошук публікацій',
+        ]) ?>
+        <?= Html::submitButton('Знайти', ['class' => 'btn btn-ab-accent flex-shrink-0']) ?>
+    <?= Html::endForm() ?>
+</div>
+
+<!-- Категорії -->
+<div class="ab-sidebar-card">
+    <div class="ab-sidebar-title">Категорії</div>
+    <ul class="list-unstyled mb-0 ab-sidebar-list">
+        <li>
             <?= Html::a(
-                '<span>Усі публікації</span>',
-                ['/post/index'],
-                ['class' => 'list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0' . ($currentCategory === null ? ' fw-bold text-danger' : '')]
+                'Усі публікації',
+                $buildFilterUrl(null, $selectedTags, $searchQuery),
+                ['class' => 'ab-sidebar-cat-link' . ($activeCategory === null ? ' active' : '')]
             ) ?>
-            <?php foreach ($categories as $category): ?>
-                <?php $isActive = $currentCategory && $currentCategory->id === $category->id; ?>
+        </li>
+        <?php foreach ($categories as $category): ?>
+            <?php
+            $isCatActive = $activeCategory !== null && (int) $activeCategory->id === (int) $category->id;
+            // Повторний клік по активній категорії знімає її, зберігаючи мітки й пошук
+            $targetSlug = $isCatActive ? null : $category->slug;
+            ?>
+            <li>
                 <?= Html::a(
                     '<span>' . Html::encode($category->name) . '</span>'
-                    . '<span class="badge bg-secondary rounded-pill">' . count($category->posts) . '</span>',
-                    ['/post/index', 'slug' => $category->slug],
-                    ['class' => 'list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0' . ($isActive ? ' fw-bold text-danger' : '')]
+                    . '<span class="badge rounded-pill ' . ($isCatActive ? 'bg-danger' : 'bg-secondary') . '">'
+                    . count($category->posts)
+                    . '</span>',
+                    $buildFilterUrl($targetSlug, $selectedTags, $searchQuery),
+                    ['class' => 'ab-sidebar-cat-link d-flex justify-content-between align-items-center' . ($isCatActive ? ' active' : '')]
                 ) ?>
-            <?php endforeach; ?>
-        </div>
-    </div>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+</div>
 
-    <div class="ab-sidebar-card">
-        <div class="ab-sidebar-title">Популярні мітки</div>
-        <?php if (empty($tags)): ?>
-            <p class="text-muted small mb-0">Мітки з’являться після публікації статей.</p>
-        <?php else: ?>
-            <div>
-                <?php foreach ($tags as $tag): ?>
-                    <?= Html::a('#' . Html::encode($tag->name), ['/post/index', 'tag' => $tag->name], [
-                        'class' => 'ab-tag-pill',
-                    ]) ?>
-                <?php endforeach; ?>
-            </div>
+<!-- Популярні мітки (мультивибір) -->
+<div class="ab-sidebar-card">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <div class="ab-sidebar-title mb-0">Популярні мітки</div>
+        <?php if (!empty($selectedTags)): ?>
+            <span class="badge bg-danger rounded-pill"><?= count($selectedTags) ?></span>
         <?php endif; ?>
     </div>
-</aside>
+    <p class="small text-muted mb-2">Можна обрати кілька міток одночасно</p>
+
+    <div>
+        <?php foreach ($tags as $tag): ?>
+            <?php
+            $isTagActive = in_array($tag->name, $selectedTags, true);
+            $nextTags = $isTagActive
+                ? array_values(array_diff($selectedTags, [$tag->name]))
+                : array_merge($selectedTags, [$tag->name]);
+            ?>
+            <?= Html::a(
+                '#' . Html::encode($tag->name) . ($isTagActive ? ' ×' : ''),
+                $buildFilterUrl($currentSlug, $nextTags, $searchQuery),
+                ['class' => 'ab-tag-pill' . ($isTagActive ? ' active' : '')]
+            ) ?>
+        <?php endforeach; ?>
+    </div>
+</div>
