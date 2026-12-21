@@ -1001,3 +1001,83 @@ main > .container {
     font-size: 0.85rem;
     margin-bottom: 0.85rem;
 }
+
+/* Сумісна фільтрація в сайдбарі та активні чіпси */
+.ab-sidebar-list li {
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.ab-sidebar-list li:last-child {
+    border-bottom: none;
+}
+
+.ab-sidebar-cat-link {
+    display: block;
+    padding: 0.55rem 0.25rem;
+    color: var(--ab-asphalt);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.15s ease;
+}
+
+.ab-sidebar-cat-link:hover,
+.ab-sidebar-cat-link.active {
+    color: var(--ab-accent);
+    font-weight: 700;
+}
+
+.ab-tag-pill.active {
+    background-color: var(--ab-accent);
+    border-color: var(--ab-accent);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.ab-tag-pill.active:hover {
+    background-color: var(--ab-accent-hover);
+    border-color: var(--ab-accent-hover);
+    color: #ffffff;
+}
+
+.ab-active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    background-color: #ffffff;
+    border: 1px solid var(--ab-border);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+}
+
+.ab-filter-chip {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #991b1b;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 999px;
+    padding: 0.22rem 0.7rem;
+    text-decoration: none;
+    transition: all 0.15s ease;
+}
+
+.ab-filter-chip:hover {
+    background-color: var(--ab-accent);
+    border-color: var(--ab-accent);
+    color: #ffffff;
+}
+
+.ab-filter-chip-tag {
+    color: #ffffff;
+    background-color: var(--ab-asphalt);
+    border-color: var(--ab-asphalt);
+}
+
+.ab-filter-chip-tag:hover {
+    background-color: var(--ab-accent);
+    border-color: var(--ab-accent);
+    color: #ffffff;
+}

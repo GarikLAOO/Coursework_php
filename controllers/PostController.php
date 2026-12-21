@@ -13,6 +13,8 @@ use yii\filters\VerbFilter;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
+use yii\db\Expression;
+use yii\db\Query;
 
 class PostController extends Controller
 {
@@ -42,51 +44,106 @@ class PostController extends Controller
         ];
     }
 
-    public function actionIndex(?string $slug = null, ?string $tag = null): string
+    public function actionIndex(?string $slug = null, ?string $tag = null, ?string $q = null): string
     {
-        $query = Post::find()
-            ->with(['category', 'author', 'tags', 'reviews'])
-            ->orderBy(['date' => SORT_DESC, 'id' => SORT_DESC]);
+        $request = Yii::$app->request;
 
-        $currentCategory = null;
-        if ($slug !== null && trim($slug) !== '') {
-            $currentCategory = Category::findOne(['slug' => $slug]);
-            if ($currentCategory === null) {
+        $slug = trim((string) ($slug ?? $request->get('slug', '')));
+        $searchQuery = trim((string) ($q ?? $request->get('q', '')));
+
+        // Збираємо всі вибрані мітки (підтримка і ?tags[]=..., і старого ?tag=...)
+        $rawTags = $request->get('tags', []);
+        if (!is_array($rawTags)) {
+            $rawTags = [$rawTags];
+        }
+        $singleTag = trim((string) ($tag ?? $request->get('tag', '')));
+        if ($singleTag !== '') {
+            $rawTags[] = $singleTag;
+        }
+        $selectedTags = array_values(array_unique(array_filter(
+            array_map(static fn($item) => trim((string) $item), $rawTags),
+            static fn($item) => $item !== ''
+        )));
+
+        $query = Post::find()
+            ->alias('p')
+            ->with(['category', 'author', 'tags', 'reviews'])
+            ->orderBy(['p.date' => SORT_DESC, 'p.id' => SORT_DESC]);
+
+        // 1. Фільтр за категорією
+        $activeCategory = null;
+        if ($slug !== '') {
+            $activeCategory = Category::findOne(['slug' => $slug]);
+            if ($activeCategory === null) {
                 throw new NotFoundHttpException('Категорію не знайдено.');
             }
-            $query->andWhere(['{{%posts}}.category_id' => $currentCategory->id]);
+            $query->andWhere(['p.category_id' => $activeCategory->id]);
         }
 
-        $tagQuery = $tag !== null ? trim($tag) : '';
-        if ($tagQuery !== '') {
-            $allTags = Tag::find()->all();
-            $matchedTagIds = [];
-            foreach ($allTags as $tagModel) {
-                if (mb_stripos($tagModel->name, $tagQuery, 0, 'UTF-8') !== false) {
-                    $matchedTagIds[] = $tagModel->id;
-                }
+        // 2. Фільтр за кількома мітками одночасно (AND — стаття має містити всі вибрані мітки)
+        if (!empty($selectedTags)) {
+            $tagsSubQuery = (new Query())
+                ->select('pt.post_id')
+                ->from(['pt' => '{{%post_tags}}'])
+                ->innerJoin(['t' => '{{%tags}}'], 't.id = pt.tag_id')
+                ->where(['t.name' => $selectedTags])
+                ->groupBy('pt.post_id')
+                ->having(['=', new Expression('COUNT(DISTINCT t.name)'), count($selectedTags)]);
+
+            $query->andWhere(['p.id' => $tagsSubQuery]);
+        }
+
+        // 3. Пошук за назвою, текстом або назвою мітки (з урахуванням регістру кирилиці для SQLite)
+        if ($searchQuery !== '') {
+            $qLower = mb_strtolower($searchQuery, 'UTF-8');
+            $qUpperFirst = mb_strtoupper(mb_substr($qLower, 0, 1, 'UTF-8'), 'UTF-8')
+                . mb_substr($qLower, 1, null, 'UTF-8');
+            $variants = array_values(array_unique([$searchQuery, $qLower, $qUpperFirst]));
+
+            $searchOr = ['or'];
+            foreach ($variants as $term) {
+                $searchOr[] = ['like', 'p.title', $term];
+                $searchOr[] = ['like', 'p.content', $term];
             }
 
-            if (empty($matchedTagIds)) {
-                $query->andWhere('0=1');
-            } else {
-                $query->innerJoin('{{%post_tags}} pt', 'pt.post_id = {{%posts}}.id')
-                    ->andWhere(['pt.tag_id' => $matchedTagIds])
-                    ->distinct();
+            $tagSearchSubQuery = (new Query())
+                ->select('pt.post_id')
+                ->from(['pt' => '{{%post_tags}}'])
+                ->innerJoin(['t' => '{{%tags}}'], 't.id = pt.tag_id');
+
+            $tagOr = ['or'];
+            foreach ($variants as $term) {
+                $tagOr[] = ['like', 't.name', $term];
             }
+            $tagSearchSubQuery->where($tagOr);
+
+            $searchOr[] = ['p.id' => $tagSearchSubQuery];
+            $query->andWhere($searchOr);
         }
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
-            'pagination' => ['pageSize' => 6],
+            'pagination' => [
+                'pageSize' => 6,
+            ],
         ]);
+
+        $categories = Category::find()
+            ->with('posts')
+            ->orderBy(['name' => SORT_ASC])
+            ->all();
+
+        $tags = Tag::find()
+            ->orderBy(['name' => SORT_ASC])
+            ->all();
 
         return $this->render('index', [
             'dataProvider' => $dataProvider,
-            'currentCategory' => $currentCategory,
-            'tagQuery' => $tagQuery,
-            'categories' => Category::find()->with('posts')->orderBy(['name' => SORT_ASC])->all(),
-            'tags' => Tag::find()->orderBy(['name' => SORT_ASC])->all(),
+            'categories' => $categories,
+            'tags' => $tags,
+            'activeCategory' => $activeCategory,
+            'selectedTags' => $selectedTags,
+            'searchQuery' => $searchQuery,
         ]);
     }
 
