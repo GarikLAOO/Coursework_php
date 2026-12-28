@@ -55,6 +55,9 @@ use yii\helpers\StringHelper;
             ?>
             <div class="small text-muted mb-2 d-flex justify-content-between align-items-center">
                 <span>
+                    <span class="text-muted small" title="Кількість переглядів">
+                        👁 <?= (int) $post->viewed ?>
+                    </span>
                     <?php if ($reviewsCount > 0): ?>
                         <span class="text-warning fw-bold">★ <?= number_format($avgRating, 2) ?></span>
                         <span>(<?= $reviewsCount ?> відг.)</span>

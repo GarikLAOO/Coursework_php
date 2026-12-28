@@ -106,7 +106,7 @@ $noImageSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fi
             </article>
         </div>
 
-        <!-- Права колонка: метадані та швидкі дії -->
+        <!-- Права колонка: метадані -->
         <div class="col-lg-4">
             <div class="ab-sidebar-card">
                 <div class="ab-sidebar-title">Деталі публікації</div>
@@ -138,6 +138,10 @@ $noImageSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fi
                         <span class="ab-meta-value"><?= $wordCount ?> слів</span>
                     </li>
                     <li>
+                        <span class="ab-meta-label">Переглядів</span>
+                        <span class="ab-meta-value"><?= (int) $model->viewed ?></span>
+                    </li>
+                    <li>
                         <span class="ab-meta-label">Обкладинка</span>
                         <span class="ab-meta-value">
                             <?= !empty($model->image) ? 'Завантажена' : 'Відсутня' ?>
@@ -153,8 +157,6 @@ $noImageSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fi
                     </li>
                 </ul>
             </div>
-
-            
         </div>
     </div>
 </div>

@@ -7,6 +7,8 @@
 /** @var app\models\Comment $commentForm */
 /** @var array<int, app\models\Comment[]> $commentsByParent */
 /** @var int $totalComments */
+/** @var app\models\Post[]|null $popularPosts */
+/** @var app\models\Post[]|null $recentPosts */
 
 use yii\helpers\Html;
 use yii\helpers\HtmlPurifier;
@@ -39,17 +41,20 @@ $encodedTitle = rawurlencode($post->title);
                 <span class="text-muted small">Опубліковано: <strong><?= Html::encode($post->date) ?></strong></span>
                 <span class="text-muted small">• Автор: <strong><?= Html::encode($post->author->username ?? 'Редакція') ?></strong></span>
                 <?php
-                    $postReviewsCount = $post->getReviewsCount();
-                    $postAvgRating = $post->getAverageRating();
-                    ?>
-                    <span class="text-muted small">
-                        • <a href="#reviews-section" class="text-decoration-none text-muted">
-                            Відгуків: <strong><?= $postReviewsCount ?></strong>
-                            <?php if ($postReviewsCount > 0 && $postAvgRating !== null): ?>
-                                (<span class="text-warning fw-bold">★ <?= number_format($postAvgRating, 2) ?></span>)
-                            <?php endif; ?>
-                        </a>
-                    </span>
+                $postReviewsCount = $post->getReviewsCount();
+                $postAvgRating = $post->getAverageRating();
+                ?>
+                <span class="text-muted small">
+                    • <a href="#reviews-section" class="text-decoration-none text-muted">
+                        Відгуків: <strong><?= $postReviewsCount ?></strong>
+                        <?php if ($postReviewsCount > 0 && $postAvgRating !== null): ?>
+                            (<span class="text-warning fw-bold">★ <?= number_format($postAvgRating, 2) ?></span>)
+                        <?php endif; ?>
+                    </a>
+                </span>
+                <span class="text-muted small">
+                    • Переглядів: <strong><?= (int) $post->viewed ?></strong>
+                </span>
             </div>
 
             <h1 class="fw-bold mb-4"><?= Html::encode($post->title) ?></h1>
@@ -105,7 +110,7 @@ $encodedTitle = rawurlencode($post->title);
                 </div>
             </div>
         </article>
-        
+
         <?= $this->render('_reviews', ['post' => $post]) ?>
 
         <?= $this->render('_comments', [
@@ -114,13 +119,14 @@ $encodedTitle = rawurlencode($post->title);
             'commentsByParent' => $commentsByParent,
             'totalComments' => $totalComments,
         ]) ?>
-        
     </div>
 
     <div class="col-lg-4">
         <?= $this->render('_sidebar', [
             'categories' => $categories,
             'tags' => $tags,
+            'popularPosts' => $popularPosts ?? null,
+            'recentPosts' => $recentPosts ?? null,
         ]) ?>
     </div>
 </div>

@@ -6,13 +6,18 @@
 /** @var app\models\Category|null $activeCategory */
 /** @var string[] $selectedTags */
 /** @var string $searchQuery */
+/** @var app\models\Post[]|null $popularPosts */
+/** @var app\models\Post[]|null $recentPosts */
 
+use app\models\Post;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
 $activeCategory = $activeCategory ?? null;
 $selectedTags = $selectedTags ?? [];
 $searchQuery = $searchQuery ?? '';
+$popularPosts = $popularPosts ?? Post::getPopularPosts(3);
+$recentPosts = $recentPosts ?? Post::getRecentPosts(3);
 $currentSlug = $activeCategory ? $activeCategory->slug : null;
 
 $buildFilterUrl = static function (?string $slug, array $tagsList, string $q): array {
@@ -107,3 +112,77 @@ $buildFilterUrl = static function (?string $slug, array $tagsList, string $q): a
         <?php endforeach; ?>
     </div>
 </div>
+
+<!-- Популярні статті (за переглядами) -->
+<?php if (!empty($popularPosts)): ?>
+    <div class="ab-sidebar-card">
+        <div class="ab-sidebar-title">Популярні статті</div>
+        <div class="ab-mini-posts">
+            <?php foreach ($popularPosts as $item): ?>
+                <div class="ab-mini-post">
+                    <?php if (!empty($item->image)): ?>
+                        <?= Html::a(
+                            Html::img('@web/' . $item->image, [
+                                'alt' => $item->title,
+                                'class' => 'ab-mini-post-thumb',
+                            ]),
+                            ['/post/view', 'id' => $item->id]
+                        ) ?>
+                    <?php else: ?>
+                        <?= Html::a('AB', ['/post/view', 'id' => $item->id], [
+                            'class' => 'ab-mini-post-thumb ab-mini-post-placeholder',
+                        ]) ?>
+                    <?php endif; ?>
+
+                    <div class="min-w-0">
+                        <?= Html::a(Html::encode($item->title), ['/post/view', 'id' => $item->id], [
+                            'class' => 'ab-mini-post-title',
+                        ]) ?>
+                        <div class="ab-mini-post-meta">
+                            <span><?= Html::encode($item->date) ?></span>
+                            <span>• 👁 <?= (int) $item->viewed ?></span>
+                        </div>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+<?php endif; ?>
+
+<!-- Останні статті -->
+<?php if (!empty($recentPosts)): ?>
+    <div class="ab-sidebar-card">
+        <div class="ab-sidebar-title">Останні статті</div>
+        <div class="ab-mini-posts">
+            <?php foreach ($recentPosts as $item): ?>
+                <div class="ab-mini-post">
+                    <?php if (!empty($item->image)): ?>
+                        <?= Html::a(
+                            Html::img('@web/' . $item->image, [
+                                'alt' => $item->title,
+                                'class' => 'ab-mini-post-thumb',
+                            ]),
+                            ['/post/view', 'id' => $item->id]
+                        ) ?>
+                    <?php else: ?>
+                        <?= Html::a('AB', ['/post/view', 'id' => $item->id], [
+                            'class' => 'ab-mini-post-thumb ab-mini-post-placeholder',
+                        ]) ?>
+                    <?php endif; ?>
+
+                    <div class="min-w-0">
+                        <?= Html::a(Html::encode($item->title), ['/post/view', 'id' => $item->id], [
+                            'class' => 'ab-mini-post-title',
+                        ]) ?>
+                        <div class="ab-mini-post-meta">
+                            <?php if ($item->category): ?>
+                                <span><?= Html::encode($item->category->name) ?></span> •
+                            <?php endif; ?>
+                            <span><?= Html::encode($item->date) ?></span>
+                        </div>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+<?php endif; ?>
